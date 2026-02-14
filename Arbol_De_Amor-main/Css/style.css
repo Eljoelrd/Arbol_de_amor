@@ -1,0 +1,197 @@
+/* © Zero - Código libre no comercial */
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fbeaf3, #ffe6f0);
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+/* Árbol centrado y proporcional */
+.tree-container {
+  width: 92vw !important;
+  height: 92vw !important;   /* cuadrado para mantener proporción */
+  max-width: 95vw;
+  max-height: 95vw;
+  min-width: 180px;
+  min-height: 180px;
+  position: relative;
+  margin: 2em auto;
+  transform: none;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tree-container svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tree-container svg.move-and-scale {
+  transition: transform 1.2s cubic-bezier(.77,0,.18,1);
+  transform: translateY(40px) scale(1.1);
+}
+
+/* Dedicatoria como tarjeta centrada */
+.dedication-text {
+  position: relative;
+  margin: 1em auto;
+  max-width: 92vw;
+  font-size: 1.05rem;
+  text-align: center;
+  color: #000;
+  font-family: 'Courier New', Courier, monospace;
+  white-space: pre-line;
+  z-index: 3;
+  opacity: 0;
+  background: rgba(255,255,255,0.95);
+  border-radius: 0.7em;
+  box-shadow: 0 4px 12px rgba(214, 51, 108, 0.15);
+  padding: 1em;
+  line-height: 1.5;
+}
+
+.dedication-text.typing {
+  opacity: 1;
+  animation: fadeInText 0.6s;
+}
+
+@keyframes fadeInText {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Firma */
+.signature {
+  position: relative;
+  display: block;
+  margin: 1.5em auto 0 auto;
+  font-size: 1.25rem;
+  color: #e60026;
+  opacity: 0;
+  z-index: 5;
+  white-space: pre;
+  transition: opacity 0.7s;
+  text-align: center;
+}
+
+.signature.visible {
+  opacity: 1;
+  animation: signature-draw 2.2s steps(24) forwards;
+}
+
+@keyframes signature-draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+/* Contador */
+.countdown {
+  position: relative;
+  margin: 2em auto;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.95rem;
+  min-width: 70vw;
+  max-width: 92vw;
+  text-align: center;
+  padding: 0.6em 0.8em;
+  border-radius: 1em;
+  background: rgba(255,255,255,0.9);
+  box-shadow: 0 2px 8px rgba(214, 51, 108, 0.15);
+  z-index: 6;
+  pointer-events: none;
+  letter-spacing: 0.05em;
+  transition: opacity 0.8s, transform 0.8s;
+  opacity: 0;
+}
+
+.countdown.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Carta con foto */
+.card-container {
+  position: relative;
+  margin: 2em auto;
+  width: 90vw;
+  max-width: 95vw;
+  perspective: 1200px;
+  z-index: 4;
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  padding-top: 70%;
+  background: #fff;
+  border: 2px solid #c26c8a;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(175, 81, 114, 0.25);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 1.2s ease;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 50%;
+  background: linear-gradient(135deg, #fbeaf3, #ffe6f0);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform 1.2s ease;
+}
+
+.envelope img {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1s ease 0.8s;
+  border-radius: 6px;
+}
+
+.envelope.open::before { transform: rotateX(-180deg); }
+.envelope.open img { opacity: 1; }
+
+/* Pétalos blancos */
+.floating-petal.white {
+  position: absolute;
+  will-change: transform, opacity;
+  opacity: 0.85;
+  pointer-events: none;
+  width: 24px; height: 32px;
+  background: radial-gradient(ellipse at 60% 30%, #ffffff 60%, #f0f0f0 100%);
+  border-radius: 60% 40% 60% 40% / 60% 60% 40% 40%;
+}
+
+/* Pétalos rojos */
+.floating-petal.red {
+  position: absolute;
+  will-change: transform, opacity;
+  opacity: 0.85;
+  pointer-events: none;
+  width: 24px; height: 32px;
+  background: radial-gradient(ellipse at 60% 30%, #ff4d4d 60%, #b30000 100%);
+  border-radius: 60% 40% 60% 40% / 60% 60% 40% 40%;
+}
+
+/* Pétalos rosados */
+.floating-petal.pink {
+  position: absolute;
+  will-change: transform, opacity;
+  opacity: 0.85;
+  pointer-events: none;
+  width: 24px; height: 32px;
+  background: radial-gradient(ellipse at 60% 30%, #ffd6e0 60%, #ff69b4 100%);
+  border-radius: 60% 40% 60% 40% / 60% 60% 40% 40%;
+
+}
